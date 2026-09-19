@@ -11,9 +11,19 @@ document.querySelector('.pause-button-js').addEventListener('click', () => {
 });
 
 document.querySelector('.start-button-js').addEventListener('click', () => {
-  startTimer()
+  startTimer();
 });
 
+document.querySelector('.reset-button-js').addEventListener('click', () => {
+  resetTimer();
+});
+
+function resetTimer() {
+  clearInterval(intervalId);
+  time = 1500;
+  pauseTimer();
+  displayTimer();
+}
 
 function pauseTimer() {
   if(isTimerStarted){

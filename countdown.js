@@ -2,18 +2,35 @@ let time = 1500;
 
 displayTimer();
 
-function startTimer() {
-  setInterval(() => {
-    time--;
-    displayTimer();
-  }, 1000);
-}
 
+let intervalId = 0;
+let isTimerStarted = false;
 
-document.querySelector('.start-button-js').addEventListener('click', () => {
-  startTimer();
+document.querySelector('.pause-button-js').addEventListener('click', () => {
+  pauseTimer();
 });
 
+document.querySelector('.start-button-js').addEventListener('click', () => {
+  startTimer()
+});
+
+
+function pauseTimer() {
+  if(isTimerStarted){
+    isTimerStarted = false;
+    clearInterval(intervalId);
+    displayTimer();
+  }
+}
+function startTimer() {
+  if(!isTimerStarted) {
+    isTimerStarted = true;
+    intervalId = setInterval(() => {
+      time--;
+      displayTimer();
+    }, 1000);
+  } 
+}
 
 function displayTimer () {
   const minute = Math.floor(time/60); 
